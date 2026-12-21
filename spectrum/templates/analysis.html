@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Spectrum analysis{% endblock %}
+{% block heading %}{% if analysis_id %}Analysis #{{ analysis_id }}{% else %}Spectrum analysis{% endif %}{% endblock %}
+{% block topbar_actions %}{% if analysis_id %}<a class="btn" href="{{ url_for('pages.history') }}">Back to history</a>{% endif %}{% endblock %}
+{% block content %}
+<div id="analysis-page" data-analysis-id="{{ analysis_id or '' }}">
+{% if not analysis_id %}
+<div class="card">
+  <form id="run-form" class="form-grid" style="align-items:end" novalidate>
+    <label class="field">Dataset<select name="dataset_id" id="dataset-select" required></select></label>
+    <label class="field">Analysis name<input name="name" maxlength="80" placeholder="Optional"></label>
+    <div><button class="btn primary" type="submit" id="run-btn">Run analysis</button></div>
+  </form>
+  <p class="muted small mt" id="run-hint">The analysis builds the spectrum, detects peaks, computes RSSI/SNR/noise/bandwidth statistics, predicts interference risk for every record, saves the result to History and checks your alert rules.</p>
+</div>
+{% endif %}
+<div id="results" class="mt"></div>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/analysis.js') }}"></script>{% endblock %}

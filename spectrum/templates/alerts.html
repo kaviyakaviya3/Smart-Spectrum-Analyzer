@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}Alerts{% endblock %}
+{% block heading %}Alerts{% endblock %}
+{% block content %}
+<div class="grid cols-3" id="alert-counts"></div>
+<div class="card mt">
+  <div class="card-head">
+    <h2>Alert inbox</h2>
+    <div class="row">
+      <select id="filter-status" aria-label="Filter by status" style="width:auto">
+        <option value="">All statuses</option><option value="open">Open</option><option value="acknowledged">Acknowledged</option><option value="resolved">Resolved</option>
+      </select>
+      <select id="filter-severity" aria-label="Filter by severity" style="width:auto">
+        <option value="">All severities</option><option value="critical">Critical</option><option value="warning">Warning</option><option value="info">Info</option>
+      </select>
+      <button class="btn sm" id="bulk-ack">Acknowledge open</button>
+      <button class="btn sm" id="bulk-resolve">Resolve all</button>
+      <button class="btn sm danger-outline" id="bulk-delete">Delete resolved</button>
+    </div>
+  </div>
+  <div class="table-wrap" id="alert-table"></div>
+</div>
+<div class="grid cols-2 mt">
+  <div class="card">
+    <div class="card-head"><div><h2>Alert rules</h2><p class="muted small">Checked after every analysis</p></div></div>
+    <div class="table-wrap" id="rule-table"></div>
+  </div>
+  <div class="card">
+    <div class="card-head"><h2>Add a rule</h2></div>
+    <form id="rule-form" class="form" novalidate>
+      <label>Rule name<input name="name" maxlength="60" placeholder="Optional"></label>
+      <div class="form-grid">
+        <label>Metric<select name="metric" id="rule-metric"></select></label>
+        <label>Condition<select name="operator"><option value=">">is above</option><option value=">=">is at least</option><option value="<">is below</option><option value="<=">is at most</option></select></label>
+        <label>Threshold<input type="number" step="any" name="threshold" required></label>
+        <label>Severity<select name="severity"><option value="warning">Warning</option><option value="critical">Critical</option><option value="info">Info</option></select></label>
+      </div>
+      <button class="btn primary" type="submit">Add rule</button>
+    </form>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/alerts.js') }}"></script>{% endblock %}

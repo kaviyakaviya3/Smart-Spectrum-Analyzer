@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Profile{% endblock %}
+{% block heading %}Profile{% endblock %}
+{% block content %}
+<div class="grid cols-2">
+  <div class="card">
+    <h2>Account</h2>
+    <p class="mt"><strong>{{ current_user.username }}</strong><br><span class="muted">{{ current_user.email }}</span></p>
+    <p class="muted small">Member since {{ current_user.created_at }}{% if is_admin %} · Administrator{% endif %}</p>
+  </div>
+  <div class="card">
+    <h2>Change password</h2>
+    <form id="password-form" class="form mt" novalidate>
+      <label>Current password<input type="password" name="current_password" autocomplete="current-password" required></label>
+      <label>New password<input type="password" name="new_password" autocomplete="new-password" required><small>At least 8 characters with a letter and a number.</small></label>
+      <label>Confirm new password<input type="password" name="confirm_password" autocomplete="new-password" required></label>
+      <button class="btn primary" type="submit">Update password</button>
+    </form>
+  </div>
+</div>
+<div class="card mt">
+  <h2>Delete account</h2>
+  <p class="muted">Permanently deletes your account, datasets, analyses, predictions and alerts.</p>
+  <form id="delete-form" class="form" style="max-width:380px" novalidate>
+    <label>Confirm with your password<input type="password" name="password" autocomplete="current-password" required></label>
+    <button class="btn danger" type="submit">Delete my account</button>
+  </form>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/profile.js') }}"></script>{% endblock %}

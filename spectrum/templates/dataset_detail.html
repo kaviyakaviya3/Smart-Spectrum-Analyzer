@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}{{ ds.name }}{% endblock %}
+{% block heading %}{{ ds.name }}{% endblock %}
+{% block topbar_actions %}
+<a class="btn" href="{{ url_for('pages.dataset_download', dataset_id=ds.id) }}">Download CSV</a>
+<a class="btn primary" href="{{ url_for('pages.analysis') }}?dataset={{ ds.id }}">Analyze</a>
+{% endblock %}
+{% block content %}
+<div class="row">
+  {% if ds.is_simulated %}<span class="badge sim">Simulated</span>{% else %}<span class="badge user">User data</span>{% endif %}
+  <span class="muted small">Source: {{ ds.source }} · Added {{ ds.created_at }}{% if ds.original_filename %} · File {{ ds.original_filename }}{% endif %}</span>
+</div>
+{% if ds.is_simulated %}<div class="sim-banner mt">This dataset was produced by the built-in simulator. Values do not come from a real receiver.</div>{% endif %}
+{% if ds.description %}<p class="mt muted">{{ ds.description }}</p>{% endif %}
+<div class="grid cols-6 mt">
+  <div class="card kpi"><div class="label">Records</div><div class="value">{{ '{:,}'.format(stats.n) }}</div></div>
+  <div class="card kpi"><div class="label">Frequency range</div><div class="value" style="font-size:1.15rem">{{ '%.0f'|format(stats.fmin) }}–{{ '%.0f'|format(stats.fmax) }}<span class="unit">MHz</span></div></div>
+  <div class="card kpi"><div class="label">Mean RSSI</div><div class="value">{{ '%.1f'|format(stats.rssi) }}<span class="unit">dBm</span></div></div>
+  <div class="card kpi"><div class="label">Mean noise</div><div class="value">{{ '%.1f'|format(stats.noise) }}<span class="unit">dBm</span></div></div>
+  <div class="card kpi"><div class="label">Mean SNR</div><div class="value">{{ '%.1f'|format(stats.snr) }}<span class="unit">dB</span></div></div>
+  <div class="card kpi"><div class="label">Mean bandwidth</div><div class="value">{{ '%.0f'|format(stats.bw) }}<span class="unit">MHz</span></div></div>
+</div>
+{% if labels %}
+<div class="card mt"><h2>Labels in this dataset</h2>
+  <div class="row mt">{% for k in ['Low','Medium','High'] %}<span class="badge {{ k|lower }}">{{ k }}: {{ labels.get(k, 0) }}</span>{% endfor %}</div></div>
+{% endif %}
+{% if ds.warnings %}
+<div class="callout warn mt"><strong>Validation notes from import</strong>
+  <ul class="notice-list">{% for w in ds.warnings %}<li>{{ w }}</li>{% endfor %}</ul></div>
+{% endif %}
+<div class="card mt">
+  <div class="card-head"><h2>First 100 records</h2><p class="muted small">Download the CSV for the full dataset</p></div>
+  <div class="table-wrap"><table>
+    <thead><tr><th>#</th><th>Timestamp</th><th class="num-col">Freq (MHz)</th><th class="num-col">RSSI (dBm)</th><th class="num-col">Noise (dBm)</th><th class="num-col">BW (MHz)</th><th class="num-col">Util (%)</th><th class="num-col">Overlaps</th><th class="num-col">Retry (%)</th><th>Label</th></tr></thead>
+    <tbody>
+    {% for r in preview %}
+      <tr><td>{{ r.id }}</td><td>{{ r.timestamp or '–' }}</td><td class="num-col">{{ '%.0f'|format(r.frequency_mhz) }}</td><td class="num-col">{{ r.rssi_dbm }}</td><td class="num-col">{{ r.noise_dbm }}</td><td class="num-col">{{ '%.0f'|format(r.bandwidth_mhz) }}</td>
+        <td class="num-col">{{ r.channel_utilization_pct if r.channel_utilization_pct is not none else '–' }}</td>
+        <td class="num-col">{{ '%.0f'|format(r.overlapping_signals) if r.overlapping_signals is not none else '–' }}</td>
+        <td class="num-col">{{ r.retry_rate_pct if r.retry_rate_pct is not none else '–' }}</td>
+        <td>{% if r.interference_level %}<span class="badge {{ r.interference_level|lower }}">{{ r.interference_level }}</span>{% else %}–{% endif %}</td></tr>
+    {% endfor %}
+    </tbody></table></div>
+</div>
+{% endblock %}

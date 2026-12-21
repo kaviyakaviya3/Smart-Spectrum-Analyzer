@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}Risk prediction{% endblock %}
+{% block heading %}Interference risk prediction{% endblock %}
+{% block content %}
+<div class="split">
+  <div class="card">
+    <div class="card-head"><div><h2>Signal parameters</h2><p class="muted small">Enter one observation. Optional fields use the training median when left empty.</p></div></div>
+    <form id="predict-form" class="form" novalidate>
+      <div class="form-grid">
+        <label>Frequency (MHz)<input type="number" step="any" name="frequency_mhz" placeholder="2437" required></label>
+        <label>RSSI (dBm)<input type="number" step="any" name="rssi_dbm" placeholder="-62" required></label>
+        <label>Noise floor (dBm)<input type="number" step="any" name="noise_dbm" placeholder="-92" required></label>
+        <label>Bandwidth (MHz)<input type="number" step="any" name="bandwidth_mhz" placeholder="20" required></label>
+        <label>Channel utilization (%)<input type="number" step="any" name="channel_utilization_pct" placeholder="Optional"></label>
+        <label>Overlapping signals<input type="number" step="1" name="overlapping_signals" placeholder="Optional"></label>
+        <label>Retry rate (%)<input type="number" step="any" name="retry_rate_pct" placeholder="Optional"></label>
+      </div>
+      <label class="check"><input type="checkbox" name="create_alert" checked> Create an alert when the predicted risk is High</label>
+      <div class="row">
+        <button class="btn primary" type="submit" id="predict-btn">Predict risk</button>
+        <button class="btn" type="button" id="reset-btn">Clear</button>
+        <span class="muted small">Example inputs:</span>
+        <button class="btn sm" type="button" data-example="clean">Clean link</button>
+        <button class="btn sm" type="button" data-example="busy">Busy channel</button>
+        <button class="btn sm" type="button" data-example="severe">Severe case</button>
+      </div>
+      <p class="muted small">Example buttons fill typical illustrative values. They are not measurements.</p>
+    </form>
+  </div>
+  <div class="card" id="result-card">
+    <div class="empty"><h3>No prediction yet</h3><p>Fill in the form and choose Predict risk.</p></div>
+  </div>
+</div>
+<div class="grid cols-2 mt hidden" id="explain-grid">
+  <div class="card">
+    <div class="card-head"><div><h2>Why this prediction</h2><p class="muted small">How much each input moved the probability of the predicted class (versus the training median). Approximate, per prediction.</p></div></div>
+    <div class="chart-box"><canvas id="contrib-chart"></canvas></div>
+  </div>
+  <div class="card">
+    <div class="card-head"><div><h2>Overall feature importance</h2><p class="muted small">Random Forest impurity importance across the training data</p></div></div>
+    <div class="chart-box"><canvas id="global-chart"></canvas></div>
+  </div>
+</div>
+<div class="card mt">
+  <div class="card-head"><h2>Recent predictions</h2><a class="btn sm" href="{{ url_for('pages.history') }}?tab=predictions">Full prediction history</a></div>
+  <div class="table-wrap" id="recent-predictions"></div>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/predict.js') }}"></script>{% endblock %}

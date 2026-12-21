@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Signal lab{% endblock %}
+{% block heading %}Signal lab{% endblock %}
+{% block content %}
+<div class="sim-banner">The Signal lab creates a <strong>simulated</strong> complex baseband (IQ) capture with NumPy, then estimates its spectrum with SciPy's Welch method. No radio hardware is involved.</div>
+<div class="split mt">
+  <div class="card">
+    <div class="card-head"><h2>Capture settings</h2></div>
+    <form id="lab-form" class="form" novalidate>
+      <div class="form-grid">
+        <label>Sample rate (MHz)<input type="number" step="any" name="sample_rate_mhz" value="40" min="5" max="100" required></label>
+        <label>Duration (µs)<input type="number" step="any" name="duration_us" value="400" min="50" max="2000" required></label>
+        <label>Noise power (dBm)<input type="number" step="any" name="noise_power_dbm" value="-95" min="-120" max="-60" required></label>
+        <label>Seed<input type="number" name="seed" value="7" min="0"></label>
+      </div>
+      <div>
+        <div class="row between"><strong class="small">Carriers</strong><button class="btn sm" type="button" id="add-carrier">Add carrier</button></div>
+        <div id="carriers" class="stack mt"></div>
+      </div>
+      <button class="btn primary" type="submit" id="lab-btn">Simulate and analyse</button>
+    </form>
+  </div>
+  <div class="card" id="lab-summary"><div class="empty"><h3>No capture yet</h3><p>Choose Simulate and analyse to compute the spectrum.</p></div></div>
+</div>
+<div class="card mt hidden" id="lab-chart-card">
+  <div class="card-head"><div><h2>Power spectral density (simulated)</h2><p class="muted small">Welch estimate, Hann window, 256-point segments</p></div></div>
+  <div class="chart-box tall"><canvas id="lab-chart"></canvas></div>
+  <div class="table-wrap mt" id="lab-peaks"></div>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/lab.js') }}"></script>{% endblock %}

@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}History{% endblock %}
+{% block heading %}Analysis history{% endblock %}
+{% block content %}
+<div id="history-tabs">
+  <div class="tabs" role="tablist">
+    <button class="tab active" data-tab="analyses" role="tab">Analyses</button>
+    <button class="tab" data-tab="predictions" role="tab">Predictions</button>
+  </div>
+  <div data-panel="analyses">
+    <div class="card">
+      <div class="card-head"><div><h2>Saved analyses</h2><p class="muted small">Open one to see its charts again, or export a CSV report.</p></div>
+        <a class="btn sm" href="/api/history/export.csv">Export history CSV</a></div>
+      <div class="table-wrap" id="analysis-table"><div class="loading-block">Loading…</div></div>
+    </div>
+  </div>
+  <div data-panel="predictions" class="hidden">
+    <div class="card">
+      <div class="card-head"><h2>Saved predictions</h2><a class="btn sm" href="/api/predictions/export.csv">Export predictions CSV</a></div>
+      <div class="table-wrap" id="prediction-table"></div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/history.js') }}"></script>{% endblock %}

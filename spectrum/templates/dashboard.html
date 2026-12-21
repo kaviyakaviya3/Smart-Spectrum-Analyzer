@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block heading %}Dashboard{% endblock %}
+{% block topbar_actions %}<a class="btn primary" href="{{ url_for('pages.analysis') }}">Run analysis</a>{% endblock %}
+{% block content %}
+<div id="dash-empty" class="card hidden">
+  <div class="empty">
+    <h3>No data yet</h3>
+    <p>Load a simulated sample dataset to see charts, predictions and alerts.</p>
+    <button class="btn primary" id="dash-load-sample">Load sample dataset</button>
+    <a class="btn" href="{{ url_for('pages.datasets') }}">Upload or generate data</a>
+  </div>
+</div>
+<div id="dash-body">
+  <div class="grid cols-6" id="kpis"><div class="loading-block span-2">Loading…</div></div>
+  <div class="split mt">
+    <div class="card">
+      <div class="card-head"><div><h2>Analysis trend</h2><p class="muted small">High-risk share and average SNR for your latest analyses</p></div></div>
+      <div class="chart-box"><canvas id="trend-chart"></canvas></div>
+    </div>
+    <div class="card">
+      <div class="card-head"><div><h2>Latest risk mix</h2><p class="muted small" id="risk-sub">Most recent analysis</p></div></div>
+      <div class="chart-box"><canvas id="risk-chart"></canvas></div>
+    </div>
+  </div>
+  <div class="grid cols-2 mt">
+    <div class="card">
+      <div class="card-head"><h2>What drives the model</h2><a class="btn sm" href="{{ url_for('pages.model') }}">Model details</a></div>
+      <div class="chart-box short"><canvas id="imp-chart"></canvas></div>
+    </div>
+    <div class="card">
+      <div class="card-head"><h2>Open alerts</h2><a class="btn sm" href="{{ url_for('pages.alerts') }}">Manage alerts</a></div>
+      <div id="dash-alerts"></div>
+    </div>
+  </div>
+  <div class="card mt">
+    <div class="card-head"><h2>Recent analyses</h2><a class="btn sm" href="{{ url_for('pages.history') }}">All history</a></div>
+    <div class="table-wrap" id="dash-recent"></div>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>{% endblock %}

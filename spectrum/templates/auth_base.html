@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="csrf-token" content="{{ csrf_token }}">
+  <title>{% block title %}Sign in{% endblock %} · Smart Spectrum Analyzer</title>
+  <link rel="icon" href="{{ url_for('static', filename='img/favicon.svg') }}" type="image/svg+xml">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}">
+</head>
+<body class="auth-body">
+  <div class="auth-wrap">
+    <section class="auth-hero" aria-hidden="true">
+      <img src="{{ url_for('static', filename='img/hero-spectrum.svg') }}" alt="" class="hero-art">
+      <div class="hero-copy">
+        <h2>See the channel before it fails.</h2>
+        <p>Analyse RSSI, SNR, noise and bandwidth, then predict interference risk with a Random Forest model.</p>
+        <p class="hero-note">All sample data in this application is simulated.</p>
+      </div>
+    </section>
+    <section class="auth-card">
+      <div class="auth-brand"><img src="{{ url_for('static', filename='img/logo-mark.svg') }}" alt="" width="40" height="40"><span>Smart Spectrum Analyzer</span></div>
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for cat, msg in messages %}<div class="flash {{ cat }}" role="alert">{{ msg }}</div>{% endfor %}
+      {% endwith %}
+      {% block content %}{% endblock %}
+    </section>
+  </div>
+</body>
+</html>

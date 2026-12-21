@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block title %}Model{% endblock %}
+{% block heading %}Random Forest model{% endblock %}
+{% block content %}
+<div class="sim-banner">Metrics below are measured on a hold-out split of <strong>simulated</strong> data. They show how well the model recovers the simulator's labelling rule, not real-world accuracy.</div>
+<div id="model-body" class="mt"><div class="loading-block">Loading…</div></div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/model.js') }}"></script>{% endblock %}

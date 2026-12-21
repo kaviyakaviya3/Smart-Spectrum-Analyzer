@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}Datasets{% endblock %}
+{% block heading %}Datasets{% endblock %}
+{% block content %}
+<div class="sim-banner">Generated and sample datasets are <strong>simulated</strong>. They are not real-world RF measurements and are labelled as such everywhere in the app.</div>
+<div class="grid cols-3 mt">
+  <div class="card">
+    <div class="card-head"><div><h2>Upload a CSV</h2><p class="muted small">Up to 5 MB and 20,000 rows</p></div></div>
+    <form id="upload-form" class="form" novalidate>
+      <label>CSV file<input type="file" name="file" accept=".csv,text/csv" required></label>
+      <label>Dataset name<input name="name" maxlength="80" placeholder="Optional"></label>
+      <button class="btn primary" type="submit">Upload and validate</button>
+    </form>
+    <div id="upload-result" class="mt"></div>
+    <details class="mt small"><summary>Required columns</summary>
+      <p class="muted">Required: <code>frequency_mhz</code>, <code>rssi_dbm</code>, <code>noise_dbm</code>, <code>bandwidth_mhz</code>.<br>
+      Optional: <code>timestamp</code>, <code>channel_utilization_pct</code>, <code>overlapping_signals</code>, <code>retry_rate_pct</code>, <code>interference_level</code> (Low/Medium/High), <code>data_source</code>.</p></details>
+  </div>
+  <div class="card">
+    <div class="card-head"><div><h2>Generate simulated data</h2><p class="muted small">Created by the built-in generator</p></div></div>
+    <form id="generate-form" class="form" novalidate>
+      <label>Scenario<select name="scenario" id="scenario-select"></select><small id="scenario-desc"></small></label>
+      <div class="form-grid">
+        <label>Rows<input type="number" name="rows" value="1000" min="50" max="10000" required></label>
+        <label>Seed<input type="number" name="seed" value="42" min="0"></label>
+      </div>
+      <label class="check"><input type="checkbox" name="with_labels" checked> Include interference labels</label>
+      <label>Dataset name<input name="name" maxlength="80" placeholder="Optional"></label>
+      <button class="btn primary" type="submit">Generate dataset</button>
+    </form>
+  </div>
+  <div class="card">
+    <div class="card-head"><div><h2>Sample datasets</h2><p class="muted small">Ship with the project</p></div></div>
+    <div id="sample-list" class="stack"></div>
+  </div>
+</div>
+<div class="card mt">
+  <div class="card-head"><h2>Your datasets</h2></div>
+  <div class="table-wrap" id="dataset-table"><div class="loading-block">Loading…</div></div>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/datasets.js') }}"></script>{% endblock %}

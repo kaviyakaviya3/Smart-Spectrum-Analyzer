@@ -1,0 +1,8 @@
+{% extends "auth_base.html" %}
+{% block title %}{{ title }}{% endblock %}
+{% block content %}
+<h1>{{ title }}</h1>
+<p class="muted">{{ message }}</p>
+<p class="muted">Error code {{ code }}</p>
+<a class="btn primary" href="{{ url_for('pages.index') }}">Back to the app</a>
+{% endblock %}
