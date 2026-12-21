@@ -1,0 +1,23 @@
+# Render Blueprint: https://render.com/docs/blueprint-spec
+services:
+  - type: web
+    name: smart-spectrum-analyzer
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app --workers 2 --timeout 120
+    healthCheckPath: /login
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.3
+      - key: SECRET_KEY
+        generateValue: true
+      - key: SESSION_COOKIE_SECURE
+        value: "1"
+      - key: DATABASE_PATH
+        value: /var/data/spectrum.db       # free plan: use ./instance/spectrum.db (data is lost on redeploy)
+    # Paid plans only: uncomment to keep the SQLite file and a retrained model across deploys.
+    # disk:
+    #   name: spectrum-data
+    #   mountPath: /var/data
+    #   sizeGB: 1

@@ -1,0 +1,77 @@
+{
+  "trained_at": "2026-12-21 01:13:19 UTC",
+  "training_source": "training_dataset_simulated.csv (6000 rows)",
+  "sklearn_version": "1.9.1",
+  "accuracy": 0.81,
+  "precision_macro": 0.8139,
+  "recall_macro": 0.8086,
+  "f1_macro": 0.8097,
+  "per_class": {
+    "Low": {
+      "precision": 0.8972,
+      "recall": 0.8313,
+      "f1": 0.863,
+      "support": 504
+    },
+    "Medium": {
+      "precision": 0.6796,
+      "recall": 0.7714,
+      "f1": 0.7226,
+      "support": 385
+    },
+    "High": {
+      "precision": 0.8649,
+      "recall": 0.8232,
+      "f1": 0.8435,
+      "support": 311
+    }
+  },
+  "confusion_matrix": [
+    [
+      419,
+      85,
+      0
+    ],
+    [
+      48,
+      297,
+      40
+    ],
+    [
+      0,
+      55,
+      256
+    ]
+  ],
+  "classes": [
+    "Low",
+    "Medium",
+    "High"
+  ],
+  "cv_accuracy_mean": 0.7915,
+  "cv_accuracy_std": 0.0207,
+  "n_train": 4800,
+  "n_test": 1200,
+  "importances": {
+    "impurity": {
+      "frequency_mhz": 0.0389,
+      "rssi_dbm": 0.1462,
+      "noise_dbm": 0.0948,
+      "snr_db": 0.2574,
+      "bandwidth_mhz": 0.0091,
+      "channel_utilization_pct": 0.1621,
+      "overlapping_signals": 0.085,
+      "retry_rate_pct": 0.2064
+    },
+    "permutation": {
+      "frequency_mhz": 0.017,
+      "rssi_dbm": 0.04,
+      "noise_dbm": 0.0083,
+      "snr_db": 0.1767,
+      "bandwidth_mhz": 0.0087,
+      "channel_utilization_pct": 0.0773,
+      "overlapping_signals": 0.0515,
+      "retry_rate_pct": 0.0803
+    }
+  }
+}

@@ -1,0 +1,6 @@
+frequency_mhz,rssi_dbm,noise_dbm,bandwidth_mhz,channel_utilization_pct
+2437,-55,-95,20,40
+abc,-60,-95,20,30
+2462,-300,-95,20,30
+5180,-48,-96,80,12
+2412,-70,-94,20,

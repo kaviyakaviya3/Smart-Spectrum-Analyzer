@@ -1,0 +1,7 @@
+Flask>=3.0,<4
+gunicorn>=21.2
+numpy>=1.26
+scipy>=1.11
+pandas>=2.1
+scikit-learn>=1.4
+joblib>=1.3
